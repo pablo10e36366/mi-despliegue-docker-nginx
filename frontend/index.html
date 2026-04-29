@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend funcionando</title>
+</head>
+<body>
+    <h1>Frontend conectado al Backend</h1>
+
+    <button onclick="verificar()">Verificar servidor</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function verificar() {
+            fetch("http://localhost:3000/api/status")
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("resultado").innerText =
+                        data.mensaje;
+                })
+                .catch(error => {
+                    document.getElementById("resultado").innerText =
+                        "Error al conectar con el backend";
+                });
+        }
+    </script>
+</body>
+</html>
